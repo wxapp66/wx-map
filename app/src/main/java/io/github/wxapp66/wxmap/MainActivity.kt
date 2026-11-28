@@ -237,10 +237,14 @@ class MainActivity : Activity() {
         sb.append("Map: USGS The National Map · City populations: GeoNames")
 
         heading("Contact")
-        sb.append("Questions, bug reports and suggestions: wxapp66@gmail.com")
+        sb.append("Questions, bug reports and suggestions: wxapp66@gmail.com\n")
+        sb.append("Privacy policy: https://github.com/wxapp66/wx-map/blob/master/PRIVACY.md")
 
         heading("Source code")
-        sb.append("https://github.com/hpage66/wx-map")
+        sb.append("https://github.com/wxapp66/wx-map")
+
+        heading("Credits")
+        sb.append("Developed by Howard G Page with the assistance of Claude, an AI model by Anthropic.")
 
         heading("License")
         sb.append("Copyright © 2026 Howard G Page.\nReleased under the MIT License.")

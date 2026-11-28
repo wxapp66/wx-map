@@ -45,7 +45,16 @@ It is checked against the original TypeScript by `ReferenceFixtureTest` (`./grad
 Not for flight planning: METAR Map is not an official preflight weather briefing. See
 [DISCLAIMER.md](DISCLAIMER.md); the app shows it on first launch and under ⋮ → Disclaimer.
 
+## Privacy
+
+METAR Map collects no personal data; see [PRIVACY.md](PRIVACY.md). Store listing text:
+[STORE_LISTING.md](STORE_LISTING.md).
+
+## Credits
+
+Developed by Howard G Page with the assistance of Claude, an AI model by Anthropic.
+
 ## License
 
 Copyright (c) 2026 Howard G Page. Released under the MIT License, see [LICENSE](LICENSE).
-Source: https://github.com/hpage66/wx-map
+Source: https://github.com/wxapp66/wx-map

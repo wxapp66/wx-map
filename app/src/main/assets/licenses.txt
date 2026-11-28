@@ -1,6 +1,6 @@
 METAR Map
 Copyright (c) 2026 Howard G Page. Released under the MIT License (below).
-https://github.com/hpage66/wx-map
+https://github.com/wxapp66/wx-map
 
 METAR Map uses the following open-source software and data.
 
