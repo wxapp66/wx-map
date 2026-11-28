@@ -7,3 +7,8 @@ local.properties
 # Secrets: never commit
 git-token.txt
 *.token
+
+# Release signing (keep out of git)
+keystore.properties
+*.jks
+*.keystore

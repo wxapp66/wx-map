@@ -33,12 +33,17 @@ OpenJDK on this machine has no compiler.
 
 ## METAR/TAF parser
 
-`app/src/main/java/com/example/metarmap/metartaf/` is a Kotlin port of
+`app/src/main/java/io/github/wxapp66/wxmap/metartaf/` is a Kotlin port of
 [metar-taf-parser](https://github.com/aeharding/metar-taf-parser) v9.1.3 (MIT, see the LICENSE file
 in that folder; the app shows it under ⋮ → Open-source licenses, from
 `app/src/main/assets/licenses.txt`): `parseMetar`, `parseTaf`, `parseTafAsForecast`, `getCompositeForecastForDate`.
 It is checked against the original TypeScript by `ReferenceFixtureTest` (`./gradlew test`);
 `tools/metartaf/` regenerates that reference data.
+
+## Disclaimer
+
+Not for flight planning: METAR Map is not an official preflight weather briefing. See
+[DISCLAIMER.md](DISCLAIMER.md); the app shows it on first launch and under ⋮ → Disclaimer.
 
 ## License
 

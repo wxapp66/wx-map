@@ -16,7 +16,7 @@ def lit(s):
 out = [
     "// GENERATED from metar-taf-parser src/locale/*.ts (MIT, Alexander Harding). Do not edit by hand.",
     "// Keys are the dotted paths of the TypeScript locale objects.",
-    "package com.example.metarmap.metartaf",
+    "package io.github.wxapp66.wxmap.metartaf",
     "",
     "/** Translation tables. A locale only contains the keys it translates (no English fallback). */",
     "object Locales {",

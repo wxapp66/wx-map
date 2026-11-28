@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Station-model symbol: station circle (green = VFR) with its top-right quarter filled
+  (scattered cloud) and a wind barb (two full barbs = 20 kt) from the northwest.
+  All shapes stay inside the 66dp safe zone of the 108dp adaptive-icon canvas.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- station dots in flight-category colours -->
-    <path android:fillColor="#43A047" android:strokeColor="#FFFFFF" android:strokeWidth="2"
-        android:pathData="M40,46m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
-    <path android:fillColor="#1E88E5" android:strokeColor="#FFFFFF" android:strokeWidth="2"
-        android:pathData="M68,42m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0" />
-    <path android:fillColor="#E53935" android:strokeColor="#FFFFFF" android:strokeWidth="2"
-        android:pathData="M56,68m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+    <!-- wind barb: staff and two full barbs -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.0" android:strokeLineCap="round"
+        android:pathData="M52.8,52.8 L35,35 M35,35 L43.5,26.5 M40,40 L48.5,31.5" />
+    <!-- station circle -->
+    <path android:fillColor="#43A047"
+        android:pathData="M62,62m-13,0a13,13 0,1 1,26 0a13,13 0,1 1,-26 0" />
+    <!-- cloud cover: one quarter (scattered) -->
+    <path android:fillColor="#FFFFFF" android:pathData="M62,62 L62,49 A13,13 0,0 1,75 62 Z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.0"
+        android:pathData="M62,62m-13,0a13,13 0,1 1,26 0a13,13 0,1 1,-26 0" />
 </vector>

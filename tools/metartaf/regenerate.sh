@@ -41,6 +41,6 @@ for arg in "$@"; do
     --update-fixture) python3 -I "$HERE/make_fixture.py" "$WORK/cases.json" "$WORK/expected.json" \
         "$PROJECT/app/src/test/resources/metartaf/reference.json.gz" ;;
     --update-locales) python3 -I "$HERE/gen_locales.py" "$WORK/locales.json" \
-        "$PROJECT/app/src/main/java/com/example/metarmap/metartaf/Locales.kt" ;;
+        "$PROJECT/app/src/main/java/io/github/wxapp66/wxmap/metartaf/Locales.kt" ;;
   esac
 done

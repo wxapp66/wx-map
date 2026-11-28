@@ -1,6 +1,6 @@
 # metar-taf-parser reference tooling
 
-`app/src/main/java/com/example/metarmap/metartaf` is a Kotlin port of the TypeScript library
+`app/src/main/java/io/github/wxapp66/wxmap/metartaf` is a Kotlin port of the TypeScript library
 [metar-taf-parser](https://github.com/aeharding/metar-taf-parser) v9.1.3 (MIT).
 
 These scripts check the port against the original:

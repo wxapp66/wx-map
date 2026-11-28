@@ -2,5 +2,9 @@
     <string name="app_name">METAR Map</string>
     <string name="data_url">Weather data URL…</string>
     <string name="licenses">Open-source licenses</string>
+    <string name="licenses_short">Licenses</string>
     <string name="about">About</string>
+    <string name="disclaimer">Disclaimer</string>
+    <string name="disclaimer_accept">I understand and accept</string>
+    <string name="disclaimer_decline">Exit</string>
 </resources>
