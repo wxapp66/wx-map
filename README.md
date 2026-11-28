@@ -4,8 +4,11 @@ Pan/pinch-zoom map of every US aviation weather (METAR) station. Tap a dot for t
 
 * Dot colour = flight category: green VFR, blue MVFR, red IFR, magenta LIFR, gray = no data.
   A thick white ring means the station issues TAFs.
-* On launch and on Refresh, METAR/TAF data is requested for all stations shown on screen
-  (aviationweather.gov Data API). Stations revealed by panning or zooming load automatically.
+* On launch, METAR/TAF data is requested for all stations shown on screen
+  (aviationweather.gov Data API by default; change it from the menu → "Weather data URL…").
+  Stations revealed by panning or zooming load automatically. While the app is open, on-screen
+  METARs are re-downloaded once they are 15 minutes old and TAFs once they are 3 hours old
+  (checked every minute, after each pan/zoom, and when a station is tapped).
 * Declutter: stations are ranked by nearby city population (TAF airports count double). When zoomed
   out, a station is hidden if a higher-ranked one is within ~30 dp of it.
 
@@ -27,3 +30,17 @@ Weather: NOAA Aviation Weather Center.
 Open the folder in Android Studio, or run `./gradlew assembleDebug`.
 `gradle.properties` points `org.gradle.java.home` at Android Studio's bundled JDK, because the system
 OpenJDK on this machine has no compiler.
+
+## METAR/TAF parser
+
+`app/src/main/java/com/example/metarmap/metartaf/` is a Kotlin port of
+[metar-taf-parser](https://github.com/aeharding/metar-taf-parser) v9.1.3 (MIT, see the LICENSE file
+in that folder; the app shows it under ⋮ → Open-source licenses, from
+`app/src/main/assets/licenses.txt`): `parseMetar`, `parseTaf`, `parseTafAsForecast`, `getCompositeForecastForDate`.
+It is checked against the original TypeScript by `ReferenceFixtureTest` (`./gradlew test`);
+`tools/metartaf/` regenerates that reference data.
+
+## License
+
+Copyright (c) 2026 Howard G Page. Released under the MIT License, see [LICENSE](LICENSE).
+Source: https://github.com/hpage66/wx-map
