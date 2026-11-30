@@ -48,6 +48,14 @@ object WeatherDecoder {
             lines += DecodedLine("Observed", "${time(observed, withDay = true)} ($ageMin min ago)$cat")
         }
         if (m.auto) lines += DecodedLine(null, "Automated observation")
+        if (flightCategory == null) {
+            val missing = listOfNotNull(
+                "visibility".takeIf { m.visibility == null && !m.cavok },
+                "sky condition".takeIf { m.clouds.isEmpty() && m.verticalVisibility == null && !m.cavok },
+            )
+            val why = if (missing.isEmpty()) "" else " (no ${missing.joinToString(" or ")} reported)"
+            lines += DecodedLine("Flight category", "unknown$why")
+        }
 
         m.wind?.let { lines += DecodedLine("Wind", wind(it)) }
         visibilityText(m)?.let { lines += DecodedLine("Visibility", it) }

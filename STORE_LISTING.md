@@ -23,9 +23,9 @@ METAR Map shows current aviation weather for more than 2,900 weather reporting s
 SEE CONDITIONS AT A GLANCE
 Every station is a colored dot showing its flight category from the latest METAR:
 • Green: VFR
-• Magenta: MVFR
+• Blue: MVFR
 • Red: IFR
-• Dark purple: LIFR
+• Magenta: LIFR
 Stations that issue Terminal Aerodrome Forecasts (TAFs) are marked with a white ring and a larger, italic station ID. When you zoom out, stations near the largest cities are shown first, so the map never gets cluttered.
 
 TAP ANY STATION
@@ -59,7 +59,7 @@ Questions or suggestions: wxapp66@gmail.com
 
 Screenshots, in upload order:
 1. `1-map.png`: the whole US with flight-category dots
-2. `2-zoomed.png`: Pacific Northwest zoomed in, station labels, all four categories
+2. `2-zoomed.png`: Pacific Northwest zoomed in, station labels, all four categories plus gray (no category) and white (no report) stations
 3. `3-station-popup.png`: Spokane (KGEG) in LIFR fog, decoded METAR and TAF (TAF times in local time)
 4. `4-raw-reports.png`: the same popup scrolled to the raw METAR and TAF
 

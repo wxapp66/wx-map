@@ -198,9 +198,9 @@ class MainActivity : Activity() {
             sb.setSpan(StyleSpan(Typeface.BOLD), start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             sb.append('\n')
         }
-        fun dot(color: Int, label: String) {
+        fun dot(color: Int, label: String, symbol: String = "●") {
             val start = sb.length
-            sb.append("●")
+            sb.append(symbol)
             sb.setSpan(ForegroundColorSpan(color), start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             sb.append(" ").append(label).append("   ")
         }
@@ -227,8 +227,11 @@ class MainActivity : Activity() {
         dot(StationOverlay.categoryColor("MVFR"), "MVFR")
         dot(StationOverlay.categoryColor("IFR"), "IFR")
         dot(StationOverlay.categoryColor("LIFR"), "LIFR")
-        dot(StationOverlay.categoryColor(null), "no data")
-        sb.append("\nA thick white ring marks stations that issue TAFs.")
+        sb.append("\n")
+        dot(StationOverlay.categoryColor(null), "unknown")
+        dot(StationOverlay.NO_REPORT_RING, "no current report", symbol = "○")
+        sb.append("\nGray: the report has no visibility or sky condition (usually a sensor outage). ")
+        sb.append("A thick ring marks stations that issue TAFs.")
 
         heading("Data")
         sb.append("Weather: ${AviationWeather.baseUrl}\n")

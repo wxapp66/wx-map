@@ -114,8 +114,12 @@ class StationOverlay(
             proj.toPixels(s.geo, pt)
             if (pt.x < -margin || pt.y < -margin || pt.x > w + margin || pt.y > h + margin) continue
             val x = pt.x.toFloat(); val y = pt.y.toFloat()
-            fill.color = categoryColor(metarLookup(s.icao)?.flightCategory)
+            val metar = metarLookup(s.icao)
+            // No report (yet): white dot with a gray outline. Report without a flight
+            // category (no visibility or sky condition reported): gray dot.
+            fill.color = if (metar == null) NO_REPORT_FILL else categoryColor(metar.flightCategory)
             canvas.drawCircle(x, y, radius, fill)
+            ring.color = if (metar == null) NO_REPORT_RING else Color.WHITE
             ring.strokeWidth = if (s.hasTaf) tafRingWidth else plainRingWidth
             canvas.drawCircle(x, y, radius, ring)
             if (showLabels) {
@@ -143,12 +147,16 @@ class StationOverlay(
     }
 
     companion object {
+        val NO_REPORT_FILL = Color.WHITE
+        val NO_REPORT_RING = Color.rgb(110, 110, 110)
+
         fun categoryColor(cat: String?): Int = when (cat) {
             "VFR" -> Color.rgb(67, 160, 71)
-            "MVFR" -> Color.rgb(216, 27, 196) // magenta
+            // Standard aviationweather.gov scheme: VFR green, MVFR blue, IFR red, LIFR magenta
+            "MVFR" -> Color.rgb(30, 136, 229) // blue
             "IFR" -> Color.rgb(229, 57, 53)
-            "LIFR" -> Color.rgb(94, 26, 158) // dark purple
-            else -> Color.rgb(120, 120, 120) // not yet loaded / no report
+            "LIFR" -> Color.rgb(216, 27, 196) // magenta
+            else -> Color.rgb(120, 120, 120) // report without a flight category
         }
     }
 }

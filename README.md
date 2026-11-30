@@ -2,7 +2,8 @@
 
 Pan/pinch-zoom map of every US aviation weather (METAR) station. Tap a dot for the latest METAR and TAF.
 
-* Dot colour = flight category: green VFR, magenta MVFR, red IFR, dark purple LIFR, gray = no data.
+* Dot colour = flight category: green VFR, blue MVFR, red IFR, magenta LIFR, gray = report without a flight
+  category (no visibility or sky condition reported), white = no current report.
   Station IDs of stations that issue TAFs are larger and in italics.
   A thick white ring means the station issues TAFs.
 * On launch, METAR/TAF data is requested for all stations shown on screen
