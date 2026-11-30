@@ -23,15 +23,15 @@ METAR Map shows current aviation weather for more than 2,900 weather reporting s
 SEE CONDITIONS AT A GLANCE
 Every station is a colored dot showing its flight category from the latest METAR:
 • Green: VFR
-• Blue: MVFR
+• Magenta: MVFR
 • Red: IFR
-• Magenta: LIFR
-Stations that issue Terminal Aerodrome Forecasts (TAFs) are marked with a white ring. When you zoom out, stations near the largest cities are shown first, so the map never gets cluttered.
+• Dark purple: LIFR
+Stations that issue Terminal Aerodrome Forecasts (TAFs) are marked with a white ring and a larger, italic station ID. When you zoom out, stations near the largest cities are shown first, so the map never gets cluttered.
 
 TAP ANY STATION
 A popup shows the weather in plain English, followed by the original reports:
 • Decoded METAR: wind, visibility, weather, cloud layers and ceiling, temperature and dew point (°C and °F), altimeter, and translated remarks such as peak wind and sea level pressure
-• Decoded TAF: each forecast period with its time window, including FROM, BECOMING, TEMPORARY and PROBABILITY groups
+• Decoded TAF: each forecast period with its time window in your local time zone, including FROM, BECOMING, TEMPORARY and PROBABILITY groups
 • The raw METAR and TAF text, exactly as issued
 
 ALWAYS CURRENT
@@ -60,7 +60,7 @@ Questions or suggestions: wxapp66@gmail.com
 Screenshots, in upload order:
 1. `1-map.png`: the whole US with flight-category dots
 2. `2-zoomed.png`: Pacific Northwest zoomed in, station labels, all four categories
-3. `3-station-popup.png`: Spokane (KGEG) decoded METAR and TAF
+3. `3-station-popup.png`: Spokane (KGEG) in LIFR fog, decoded METAR and TAF (TAF times in local time)
 4. `4-raw-reports.png`: the same popup scrolled to the raw METAR and TAF
 
 ## Store settings

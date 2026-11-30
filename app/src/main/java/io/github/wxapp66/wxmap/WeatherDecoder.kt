@@ -20,6 +20,7 @@ import io.github.wxapp66.wxmap.metartaf.WindShear
 import io.github.wxapp66.wxmap.metartaf.parseMetar
 import io.github.wxapp66.wxmap.metartaf.parseTafAsForecast
 import java.time.Instant
+import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -70,29 +71,42 @@ object WeatherDecoder {
         return lines
     }
 
-    /** Decoded TAF: one line per forecast period, or null if the report can't be parsed. */
-    fun decodeTaf(raw: String, now: Instant = Instant.now()): List<DecodedLine>? {
+    /**
+     * Decoded TAF: one line per forecast period, or null if the report can't be parsed.
+     * Times are shown in [zone] (the device's time zone by default), in 12- or 24-hour format.
+     */
+    fun decodeTaf(
+        raw: String,
+        now: Instant = Instant.now(),
+        zone: ZoneId = ZoneId.systemDefault(),
+        use24Hour: Boolean = false,
+    ): List<DecodedLine>? {
         val f = runCatching { parseTafAsForecast(raw, now) }.getOrNull() ?: return null
+        val clock = LocalClock(zone, use24Hour)
         val lines = ArrayList<DecodedLine>()
         val amended = if (f.amendment) " (amended)" else ""
-        lines += DecodedLine("Forecast", "issued ${time(f.issued, withDay = true)}$amended, valid ${range(f.start, f.end)}")
+        lines += DecodedLine(
+            "Forecast",
+            "issued ${clock.time(f.issued, withDay = true)}$amended, " +
+                "valid ${clock.range(f.start, f.end)} (${clock.zoneName(f.start)})",
+        )
         for (p in f.forecast) {
             val conditions = conditions(p).ifEmpty { "no change" }
-            lines += DecodedLine(periodLabel(p), conditions)
+            lines += DecodedLine(periodLabel(p, clock), conditions)
         }
         return lines
     }
 
     // ---- Periods -------------------------------------------------------------------------------
 
-    private fun periodLabel(p: Forecast): String {
+    private fun periodLabel(p: Forecast, clock: LocalClock): String {
         val prob = p.probability?.let { "$it% chance " } ?: ""
         return when (p.type) {
-            null, WeatherChangeType.FM -> range(p.start, p.end)
-            WeatherChangeType.BECMG -> "Becoming ${range(p.start, p.by ?: p.end)}"
-            WeatherChangeType.TEMPO -> "${prob}Temporarily ${range(p.start, p.end)}".replaceFirstChar { it.uppercase() }
-            WeatherChangeType.INTER -> "${prob}Intermittently ${range(p.start, p.end)}".replaceFirstChar { it.uppercase() }
-            WeatherChangeType.PROB -> "$prob${range(p.start, p.end)}".replaceFirstChar { it.uppercase() }
+            null, WeatherChangeType.FM -> clock.range(p.start, p.end)
+            WeatherChangeType.BECMG -> "Becoming ${clock.range(p.start, p.by ?: p.end)}"
+            WeatherChangeType.TEMPO -> "${prob}Temporarily ${clock.range(p.start, p.end)}".replaceFirstChar { it.uppercase() }
+            WeatherChangeType.INTER -> "${prob}Intermittently ${clock.range(p.start, p.end)}".replaceFirstChar { it.uppercase() }
+            WeatherChangeType.PROB -> "$prob${clock.range(p.start, p.end)}".replaceFirstChar { it.uppercase() }
         }
     }
 
@@ -208,7 +222,7 @@ object WeatherDecoder {
 
     private fun celsius(c: Int) = "$c°C (${(c * 9.0 / 5 + 32).roundToInt()}°F)"
 
-    // ---- Times (UTC) ---------------------------------------------------------------------------
+    // ---- Times (UTC, for the METAR) ---------------------------------------------------------------------------
 
     private val dayFmt = DateTimeFormatter.ofPattern("EEE", Locale.US).withZone(ZoneOffset.UTC)
 
@@ -219,9 +233,30 @@ object WeatherDecoder {
 
     private fun time(t: Instant, withDay: Boolean) = if (withDay) "${dayFmt.format(t)} ${hhmm(t)}" else hhmm(t)
 
-    /** "Sat 18Z–00Z" if both on the same day, else "Sat 18Z–Sun 00Z". */
-    private fun range(start: Instant, end: Instant): String {
-        val sameDay = start.atOffset(ZoneOffset.UTC).toLocalDate() == end.atOffset(ZoneOffset.UTC).toLocalDate()
-        return "${time(start, true)}–${time(end, !sameDay)}"
+    // ---- Times (local) -------------------------------------------------------------------------
+
+    /** Formats times in a local [zone]: "Sat 1 PM–4 PM", "Sat 11:30 PM–Sun 2 AM" or "Sat 13:00–16:00". */
+    class LocalClock(private val zone: ZoneId, private val use24Hour: Boolean) {
+        private val day = DateTimeFormatter.ofPattern("EEE", Locale.US).withZone(zone)
+        private val zoneFmt = DateTimeFormatter.ofPattern("zzz", Locale.US).withZone(zone)
+
+        private fun clock(t: Instant): String {
+            val z = t.atZone(zone)
+            if (use24Hour) return "%02d:%02d".format(Locale.US, z.hour, z.minute)
+            val h = if (z.hour % 12 == 0) 12 else z.hour % 12
+            val ampm = if (z.hour < 12) "AM" else "PM"
+            return if (z.minute == 0) "$h $ampm" else "$h:%02d $ampm".format(Locale.US, z.minute)
+        }
+
+        fun time(t: Instant, withDay: Boolean) = if (withDay) "${day.format(t)} ${clock(t)}" else clock(t)
+
+        /** Day shown on the end time only when it differs from the start day. */
+        fun range(start: Instant, end: Instant): String {
+            val sameDay = start.atZone(zone).toLocalDate() == end.atZone(zone).toLocalDate()
+            return "${time(start, true)}–${time(end, !sameDay)}"
+        }
+
+        /** Short zone name at [t], e.g. "PST" or "PDT". */
+        fun zoneName(t: Instant): String = zoneFmt.format(t)
     }
 }
