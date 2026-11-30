@@ -71,7 +71,8 @@ def feature_graphic(path, font_file):
     d.text((x, 280 * SS), "Live aviation weather for", font=sub, fill=(210, 222, 238))
     d.text((x, 330 * SS), "every US reporting station", font=sub, fill=(210, 222, 238))
     # Flight-category dots
-    for i, c in enumerate([(67, 160, 71), (30, 136, 229), (229, 57, 53), (216, 27, 196)]):
+    # VFR, MVFR, IFR, LIFR
+    for i, c in enumerate([(67, 160, 71), (216, 27, 196), (229, 57, 53), (94, 26, 158)]):
         cx, cy, r = x + (14 + i * 46) * SS, 415 * SS, 13 * SS
         d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=c, outline=WHITE, width=3 * SS)
     img.resize((1024, 500), Image.LANCZOS).save(path)

@@ -427,13 +427,19 @@ class MainActivity : Activity() {
                 }
             }
         }
+        // An empty answer to a non-empty request is treated as a failed download: existing data is
+        // kept and, since nothing is marked as fetched, it is retried on the next check (1 minute).
         download(metarIds, metarInFlight, metarIo, AviationWeather::fetchMetars) { m, now ->
-            metarIds.forEach { metars.remove(it); metarFetchedAt[it] = now }
-            metars.putAll(m); metarCount = m.size
+            if (m.isNotEmpty()) {
+                metarIds.forEach { metars.remove(it); metarFetchedAt[it] = now }
+                metars.putAll(m); metarCount = m.size
+            }
         }
         download(tafIds, tafInFlight, tafIo, AviationWeather::fetchTafs) { t, now ->
-            tafIds.forEach { tafs.remove(it); tafFetchedAt[it] = now }
-            tafs.putAll(t); tafCount = t.size
+            if (t.isNotEmpty()) {
+                tafIds.forEach { tafs.remove(it); tafFetchedAt[it] = now }
+                tafs.putAll(t); tafCount = t.size
+            }
         }
     }
 
@@ -467,7 +473,9 @@ class MainActivity : Activity() {
         val taf = tafs[s.icao]
         val hasTaf = !taf.isNullOrBlank()
         val decodedMetar = metar?.let { WeatherDecoder.decodeMetar(it.raw, it.flightCategory, it.obsTimeEpoch) }
-        val decodedTaf = if (hasTaf) WeatherDecoder.decodeTaf(taf!!) else null
+        val decodedTaf = if (hasTaf) {
+            WeatherDecoder.decodeTaf(taf!!, use24Hour = android.text.format.DateFormat.is24HourFormat(this))
+        } else null
 
         // Order: decoded METAR, decoded TAF, raw METAR, raw TAF. A missing TAF is simply left out.
         val sections = ArrayList<CharSequence>()

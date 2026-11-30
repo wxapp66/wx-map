@@ -22,11 +22,11 @@ import kotlin.math.roundToInt
 class StationOverlay(
     private val stations: List<Station>,
     private val metarLookup: (String) -> Metar?,
-    density: Float,
+    private val density: Float,
     private val onStationTapped: (Station) -> Unit,
 ) : Overlay() {
 
-    private val minSpacingPx = 30f * density
+    private val minSpacingPx = 34f * density
     private val radius = 6.5f * density
     private val tapRadius = 24f * density
 
@@ -44,13 +44,19 @@ class StationOverlay(
     }
     private val tafRingWidth = 2.5f * density
     private val plainRingWidth = 1.2f * density
-    private val labelHalo = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        textSize = 11f * density; typeface = Typeface.DEFAULT_BOLD
-        style = Paint.Style.STROKE; strokeWidth = 3f * density; color = Color.WHITE
-    }
-    private val labelText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        textSize = 11f * density; typeface = Typeface.DEFAULT_BOLD; color = Color.rgb(30, 30, 30)
-    }
+    // Station ID labels: stations that issue a TAF get a larger, bold-italic label.
+    private val boldItalic = Typeface.create(Typeface.DEFAULT, Typeface.BOLD_ITALIC)
+    private fun labelPaints(sizeSp: Float, typeface: Typeface) = Pair(
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            textSize = sizeSp * density; this.typeface = typeface
+            style = Paint.Style.STROKE; strokeWidth = 3f * density; color = Color.WHITE
+        },
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            textSize = sizeSp * density; this.typeface = typeface; color = Color.rgb(30, 30, 30)
+        },
+    )
+    private val plainLabel = labelPaints(13f, Typeface.DEFAULT_BOLD)
+    private val tafLabel = labelPaints(15f, boldItalic)
 
     /** Stations that survive declutter at this zoom (whole map, not just the viewport). */
     private fun declutteredFor(zoom: Double): List<Station> {
@@ -113,9 +119,10 @@ class StationOverlay(
             ring.strokeWidth = if (s.hasTaf) tafRingWidth else plainRingWidth
             canvas.drawCircle(x, y, radius, ring)
             if (showLabels) {
-                val tx = x + radius + 3f; val ty = y + labelText.textSize / 3f
-                canvas.drawText(s.faa, tx, ty, labelHalo)
-                canvas.drawText(s.faa, tx, ty, labelText)
+                val (halo, text) = if (s.hasTaf) tafLabel else plainLabel
+                val tx = x + radius + 3f; val ty = y + text.textSize / 3f
+                canvas.drawText(s.faa, tx, ty, halo)
+                canvas.drawText(s.faa, tx, ty, text)
             }
             drawnXY[drawn.size * 2] = x; drawnXY[drawn.size * 2 + 1] = y
             drawn += s
@@ -138,9 +145,9 @@ class StationOverlay(
     companion object {
         fun categoryColor(cat: String?): Int = when (cat) {
             "VFR" -> Color.rgb(67, 160, 71)
-            "MVFR" -> Color.rgb(30, 136, 229)
+            "MVFR" -> Color.rgb(216, 27, 196) // magenta
             "IFR" -> Color.rgb(229, 57, 53)
-            "LIFR" -> Color.rgb(216, 27, 196)
+            "LIFR" -> Color.rgb(94, 26, 158) // dark purple
             else -> Color.rgb(120, 120, 120) // not yet loaded / no report
         }
     }
